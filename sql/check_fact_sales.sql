@@ -1,1 +1,1 @@
-SELECT * FROM fact_sales
+SELECT DISTINCT month, quarter FROM dim_date ORDER BY month

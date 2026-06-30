@@ -9,4 +9,4 @@ df = pd.read_sql(query, conn)
 conn.close()
 
 print(df)
-print(df['is_return'].value_counts())
+print(df.shape)
