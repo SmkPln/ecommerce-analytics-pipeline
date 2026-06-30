@@ -13,7 +13,9 @@ def extract() -> pd.DataFrame:
   df = pd.read_excel(XLSX_PATH, sheet_name='Year 2009-2010')
   if df.empty:
     raise ValueError(f"XLSX файл порожній: {XLSX_PATH}")
+  df = df.rename(columns={'Customer ID': 'customer_id'})
   df = df.rename(columns=to_snake_case)
+  
   conn = sqlite3.connect(DB_PATH)
   try:
       df.to_sql(name='raw_transaction', con=conn, if_exists="replace", index=False)
